@@ -11,13 +11,7 @@ export class Api {
   getAll(endpoint: string) {
     return this.http.get(this.base + endpoint);
   }
-  
+    
 
 
-    private base2 = 'https://railway.stepprojects.ge/api/';
-
-
-  getAll2(endpoint: string) {
-    return this.http.get(this.base2 + endpoint);
-  }
 }

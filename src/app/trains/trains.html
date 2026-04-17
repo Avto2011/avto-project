@@ -1,0 +1,46 @@
+
+
+<section class="container">
+  <h3>მატარებლების ჩამონათვალი</h3>
+
+  <div class="table-header">
+    <span>მატარებელი</span>
+    <span>გამგზავრება</span>
+    <span>ჩასვლა</span>
+    <span></span>
+  </div>
+
+
+  @for (route of trains; track route.id) {
+
+  
+    @for (train of route.trains; track train.id) {
+      <div class="train-card">
+
+        <div>
+          <p>#{{ train.number }}</p>
+          <small>{{ train.name }}</small>
+        </div>
+
+        <div>
+          <p>{{ train.departure}}</p>
+          <small>{{ train.from }}</small>
+        </div>
+
+        <div>
+          <p>{{ train.arrive}}</p>
+          <small>{{ train.to }}</small>
+        </div>
+
+        <button>დაჯავშნა</button>
+      </div>
+    }
+
+  }
+
+
+  <div *ngIf="!loading && trains.length === 0">
+    ❗ მატარებლები ვერ მოიძებნა
+  </div>
+
+</section>
